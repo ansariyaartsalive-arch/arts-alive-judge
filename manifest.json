@@ -1,0 +1,31 @@
+{
+  "id": "/",
+  "name": "Arts Alive 2026 — Judge Console",
+  "short_name": "Arts Alive Judge",
+  "description": "Unified Executive Adjudication Suite for Da'awa & Madrasa Sections — Arts Alive Blaze 8.0",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "display_override": ["standalone", "minimal-ui"],
+  "orientation": "any",
+  "theme_color": "#7C3AED",
+  "background_color": "#020617",
+  "categories": [
+    "productivity",
+    "utilities"
+  ],
+  "icons": [
+    {
+      "src": "square.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "ARTS_ALIVE_LOGO.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}

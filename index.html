@@ -1,0 +1,1504 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <script>
+        (function() {
+            try {
+                var t = localStorage.getItem('FEST_JUDGE_THEME') || 'dark';
+                document.documentElement.setAttribute('data-theme', t);
+            } catch(e) {}
+        })();
+    </script>
+    <title>Arts Alive 2026 - Executive Adjudication Suite</title>
+    <meta name="theme-color" content="#7C3AED">
+    <link rel="manifest" href="manifest.json">
+    <link rel="icon" type="image/png" href="square.png">
+    <link rel="apple-touch-icon" href="square.png">
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;600;700;800&family=Noto+Naskh+Arabic:wght@400;500;600;700&family=Noto+Sans+Arabic:wght@400;500;600;700&family=Noto+Sans+Kannada:wght@400;500;600;700&family=Noto+Sans+Malayalam:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Design System -->
+    <link rel="stylesheet" href="css/base.css">
+    <link rel="stylesheet" href="css/components.css">
+    <link rel="stylesheet" href="css/timer.css">
+    <link rel="stylesheet" href="css/judge-native.css">
+
+    <style>
+        .wing-pill-switcher--login {
+            display: flex;
+            width: 100%;
+            margin: 12px 0 4px;
+            padding: 4px;
+            border-radius: 12px;
+            gap: 4px;
+            background: rgba(15, 23, 42, 0.06);
+            border: 1px solid rgba(148, 163, 184, 0.28);
+        }
+        [data-theme="dark"] .wing-pill-switcher--login {
+            background: rgba(255, 255, 255, 0.06);
+            border-color: rgba(255, 255, 255, 0.14);
+        }
+        .wing-pill-btn {
+            flex: 1;
+            border: none;
+            background: transparent;
+            color: var(--text-muted, #94a3b8);
+            font-size: 12px;
+            font-weight: 700;
+            padding: 8px 10px;
+            border-radius: 9px;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+            transition: all 0.18s ease;
+            white-space: nowrap;
+        }
+        .wing-pill-btn:hover {
+            color: var(--text-primary, #f8fafc);
+        }
+        .wing-pill-btn.is-active[data-wing-option="daawa"] {
+            background: linear-gradient(135deg, #8C30FD 0%, #6425FC 100%);
+            color: #ffffff;
+            box-shadow: 0 3px 10px rgba(100, 37, 252, 0.35);
+        }
+        .wing-pill-btn.is-active[data-wing-option="madrasa"] {
+            background: linear-gradient(135deg, #10B981 0%, #059669 100%);
+            color: #ffffff;
+            box-shadow: 0 3px 10px rgba(16, 185, 129, 0.35);
+        }
+        .wing-lock-hint {
+            font-size: 11px;
+            color: var(--text-2, #94a3b8);
+            margin-top: 2px;
+            margin-bottom: 10px;
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+        }
+        .judge-pwa-install-btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 7px;
+            padding: 6px 12px;
+            border-radius: 999px;
+            border: 1px solid rgba(124, 58, 237, 0.35);
+            background: rgba(124, 58, 237, 0.14);
+            color: #c4b5fd;
+            font-size: 12px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.18s ease;
+            white-space: nowrap;
+        }
+        .judge-pwa-install-btn:hover {
+            background: rgba(124, 58, 237, 0.24);
+            transform: translateY(-1px);
+        }
+        .judge-pwa-install-btn--login {
+            width: 100%;
+            margin-top: 10px;
+            padding: 9px 14px;
+            border-radius: 10px;
+        }
+        .wing-verify-modal-card {
+            max-width: 400px;
+            width: 92vw;
+            text-align: left;
+            padding: 24px;
+            border-radius: 16px;
+        }
+        .wing-verify-step-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            font-size: 11px;
+            font-weight: 800;
+            letter-spacing: 0.04em;
+            text-transform: uppercase;
+            padding: 4px 10px;
+            border-radius: 999px;
+            background: rgba(245, 158, 11, 0.15);
+            color: #f59e0b;
+            margin-bottom: 10px;
+        }
+        .wing-verify-route {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+            padding: 12px 14px;
+            border-radius: 12px;
+            background: rgba(148, 163, 184, 0.1);
+            border: 1px solid rgba(148, 163, 184, 0.22);
+            margin: 12px 0 16px;
+            font-size: 13px;
+            font-weight: 700;
+        }
+        .wing-verify-actions {
+            display: flex;
+            justify-content: flex-end;
+            gap: 8px;
+            margin-top: 16px;
+        }
+        .wing-verify-error {
+            color: #ef4444;
+            font-size: 12px;
+            font-weight: 700;
+            margin-top: 8px;
+        }
+    </style>
+
+    <!-- External Libs -->
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf-autotable/3.5.31/jspdf.plugin.autotable.min.js"></script>
+    <script src="js/config.js"></script>
+    <script src="js/supabase.js"></script>
+    <script src="js/timer-engine.js"></script>
+    <script src="js/pdf-engine.js"></script>
+</head>
+<body class="judge-app-body">
+
+    <!-- ── Dedicated Standalone VIP Judge Login Overlay ──────────────────── -->
+    <div id="judgeLoginOverlay" class="judge-login-overlay hidden" role="dialog" aria-modal="true">
+        <div class="judge-login-card">
+            <div class="silm-card-top-accent"></div>
+
+            <div class="silm-sunburst-header">
+                <svg viewBox="0 0 40 40" class="silm-sunburst-icon" aria-hidden="true">
+                    <g fill="currentColor">
+                        <polygon points="20,2 22,15 20,17 18,15"/>
+                        <polygon points="20,38 22,25 20,23 18,25"/>
+                        <polygon points="2,20 15,22 17,20 15,18"/>
+                        <polygon points="38,20 25,22 23,20 25,18"/>
+                        <polygon points="7.2,7.2 16.5,14.5 18,16.5 14.5,16.5"/>
+                        <polygon points="32.8,32.8 23.5,25.5 22,23.5 25.5,23.5"/>
+                        <polygon points="32.8,7.2 25.5,16.5 23.5,18 23.5,14.5"/>
+                        <polygon points="7.2,32.8 14.5,23.5 16.5,22 16.5,25.5"/>
+                        <circle cx="20" cy="20" r="3.5"/>
+                    </g>
+                </svg>
+                <img src="arts_alive_brand.png" alt="Arts Alive 2026 — Faded Papyrus" class="silm-login-brand-logo">
+                <div class="silm-portal-badge" style="background: rgba(229, 185, 0, 0.12); color: #d97706; border-color: rgba(229, 185, 0, 0.28);">
+                    <i class="fas fa-crown mr-1"></i> Adjudication Suite
+                </div>
+                <h2 class="silm-portal-title" style="margin-top: 4px;">Arts Alive 2026 Evaluator Desk</h2>
+                <p class="silm-portal-sub">Confidential Scoring &amp; Live Evaluation</p>
+
+                <!-- Wing Toggle strictly on Login Card (Protected by 2-Step Verification) -->
+                <div class="wing-pill-switcher wing-pill-switcher--login" role="group" aria-label="Select Festival Section">
+                    <button type="button" class="wing-pill-btn is-active" data-wing-option="daawa" onclick="openJudgeWingVerifyModal('daawa')">
+                        <i class="fas fa-mosque"></i> Da'awa Section
+                    </button>
+                    <button type="button" class="wing-pill-btn" data-wing-option="madrasa" onclick="openJudgeWingVerifyModal('madrasa')">
+                        <i class="fas fa-book-open"></i> Madrasa Section
+                    </button>
+                </div>
+                <div class="wing-lock-hint" id="judgeLoginWingHint">
+                    <i class="fas fa-shield-alt"></i> Active: <strong id="judgeLoginActiveWingLabel">Da'awa Section</strong> &middot; 2-step passcode to switch
+                </div>
+            </div>
+
+            <form id="judgeDirectLoginForm" onsubmit="handleJudgeDirectLogin(event)" autocomplete="off">
+                <div class="silm-form-group">
+                    <label class="silm-label" for="judgeAccessCodeInput">
+                        Evaluator Access Code
+                    </label>
+                    <input id="judgeAccessCodeInput" type="text" class="silm-input silm-input-code" placeholder="e.g. judge01" autocomplete="off" required spellcheck="false">
+                    <div class="silm-input-hint text-center mt-1" id="judgeLoginCodeHint">Enter assigned evaluator code (judge01 &ndash; judge12)</div>
+                </div>
+
+                <div class="flex items-c justify-center gap-2 mb-3" style="font-size: 12px; color: var(--text-2, #73545d);">
+                    <input type="checkbox" id="judgeRememberMe" checked style="cursor: pointer; width: 16px; height: 16px; accent-color: #E5B900;">
+                    <label for="judgeRememberMe" style="cursor: pointer; user-select: none;">Keep active on this evaluation device</label>
+                </div>
+
+                <button type="submit" id="btnJudgeLoginSubmit" class="silm-submit-btn">
+                    Enter Adjudication Console <i class="fas fa-arrow-right ml-1"></i>
+                </button>
+
+                <button type="button" class="js-judge-pwa-install judge-pwa-install-btn judge-pwa-install-btn--login" onclick="installJudgePwa()" title="Install Judge Console as Desktop / Mobile App">
+                    <i class="fas fa-download"></i>
+                    <span class="js-judge-pwa-btn-label">Install Judge App (PC / Mobile)</span>
+                </button>
+            </form>
+
+            <div class="silm-card-footer">
+                <div class="silm-pillars-bar" title="Arts Alive • Blaze Red · Creative Amber · Earth Brown">
+                    <span style="background: #332624;" title="Earth Brown"></span>
+                    <span style="background: #EE2524;" title="Blaze Red"></span>
+                    <span style="background: #F5761F;" title="Creative Amber"></span>
+                    <span style="background: #FFA45B;" title="Warm Amber"></span>
+                    <span style="background: #FF6B6A;" title="Light Red"></span>
+                </div>
+                <div class="silm-footer-text">
+                    <span style="font-weight: 700; letter-spacing: 0.04em; color: var(--text-0, #332624);">Arts Alive 2026</span>
+                    <span style="font-size: 10px; opacity: 0.85; font-style: italic;">Faded Papyrus: Traces of Silenced Brilliance</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ===================================================================== -->
+    <!-- EXECUTIVE VIP TOPBAR (Sleek, Distraction-Free Header)                 -->
+    <!-- ===================================================================== -->
+    <header class="judge-vip-header no-print">
+        <div class="judge-vip-header__inner">
+            <!-- Branding & Active Breadcrumb -->
+            <div class="judge-vip-brand" onclick="switchJudgeTab('events')" title="Arts Alive 2026 Evaluation Suite">
+                <img src="arts-alive-logo-white.png" alt="Arts Alive 2026" class="judge-vip-logo-img" style="height: 30px; width: auto; max-width: 140px; object-fit: contain; flex-shrink: 0;">
+                <div class="judge-vip-title-wrap">
+                    <div class="judge-vip-title-main" id="judgeHeaderName">Arts Alive 2026</div>
+                    <div class="judge-vip-title-sub" id="judgeHeaderWingSubtitle">Adjudication Suite &bull; Da'awa Section</div>
+                </div>
+                <!-- Active Programme Crumb (Visible when programme is selected) -->
+                <div id="topbarDeskNav" class="hidden judge-vip-crumb" title="Active Evaluated Programme">
+                    <i class="fas fa-chevron-right text-muted"></i>
+                    <span id="topbarProgTitle">Programme</span>
+                </div>
+            </div>
+
+            <!-- Right Actions: Persona Badge, Sync Dot & Utilities -->
+            <div class="judge-vip-actions">
+                <!-- Sleek Evaluator Identity Pill (Official Admin Assignment) -->
+                <div class="judge-vip-persona" title="Official Evaluator Assigned by Central Administration">
+                    <span class="judge-vip-chair-tag" id="judgeRoleBadge">JUDGE 01</span>
+                    <span class="judge-vip-name-text font-700" id="judgeOfficialName">Official Evaluator</span>
+                    <span class="judge-vip-sync-dot" title="Live Synced with Festival Central Engine"></span>
+                </div>
+
+                <!-- Hidden Blind Mode Indicator for backward compat -->
+                <span class="badge badge-violet hidden font-600 fs-11" id="judgeBlindModeIndicator" style="display:none !important;" aria-hidden="true"></span>
+
+                <!-- Audio Bell Toggle -->
+                <button type="button" class="judge-vip-btn is-active" id="btnToggleAudio" onclick="toggleAudioMute()" title="Stage Bell Sound Effects">
+                    <i class="fas fa-volume-up"></i>
+                </button>
+
+                <!-- Call Admin Desk Button -->
+                <button type="button" class="judge-vip-btn judge-vip-btn--call" id="btnCallAdmin" onclick="triggerCallAdmin()" title="Call Central Admin for Stage / Desk Assistance">
+                    <i class="fas fa-headset"></i>
+                    <span>Call Admin</span>
+                </button>
+
+                <!-- Broadcast Announcements Bell -->
+                <button type="button" class="judge-vip-btn" id="judgeNotifBellBtn" onclick="openJudgeCommsDrawer()" title="Official Broadcast Announcements &amp; Alerts">
+                    <i class="fas fa-bullhorn"></i>
+                    <span class="notif-badge-bubble" id="judgeNotifBadge" style="display: none;">0</span>
+                </button>
+
+                <!-- Live Chat with Admin (Switches to Comms Tab) -->
+                <button type="button" class="judge-vip-btn" id="judgeChatBtn" onclick="switchJudgeTab('comms')" title="Direct 1-on-1 Chat with Central Admin">
+                    <i class="fas fa-comments text-blue"></i>
+                    <span class="notif-badge-bubble" id="judgeChatBadge" style="display: none; background: var(--blue);">0</span>
+                </button>
+
+                <!-- Theme Toggle (Light / Dark Mode) -->
+                <button type="button" class="judge-vip-btn" id="btnToggleTheme" onclick="toggleJudgeTheme()" title="Toggle Light / Dark Mode">
+                    <i class="fas fa-sun text-amber" id="judgeThemeIcon"></i>
+                </button>
+
+                <!-- Fullscreen Console -->
+                <button type="button" class="judge-vip-btn" onclick="toggleFullscreenConsole()" title="Toggle Fullscreen Focus">
+                    <i class="fas fa-expand"></i>
+                </button>
+
+                <!-- PWA Install (hidden automatically once installed/standalone) -->
+                <button type="button" class="judge-vip-btn js-judge-pwa-install" onclick="installJudgePwa()" title="Install Judge Console App" style="display:none;">
+                    <i class="fas fa-download text-purple"></i>
+                </button>
+
+                <!-- Logout -->
+                <button type="button" class="judge-vip-btn" onclick="logout()" title="Logout"><i class="fas fa-sign-out-alt"></i></button>
+            </div>
+        </div>
+    </header>
+
+    <main class="main-content">
+        <!-- Event Switcher & Global Status Strip (Visible across desk tabs) -->
+        <div class="container" style="padding-top: 14px; padding-bottom: 0;">
+            <!-- Event Switcher Horizontal Pills -->
+            <div class="judge-prog-tabs-bar no-print" id="judgeDeskProgTabsContainer" style="display: none;">
+                <!-- Populated dynamically with assigned event pills -->
+            </div>
+
+            <!-- Lock Warning Banner -->
+            <div id="judgeLockBanner" class="hidden infobar infobar-red mb-3 no-print">
+                <i class="fas fa-lock infobar__icon"></i>
+                <div class="infobar__body">
+                    <div class="infobar__title">Programme Locked</div>
+                    Scoring is currently frozen by the administration committee.
+                </div>
+            </div>
+
+            <!-- Official Evaluation Finalized Banner -->
+            <div id="judgeSubmissionFinalizedBanner" class="hidden judge-submission-banner mb-3 no-print">
+                <div class="judge-submission-banner__icon"><i class="fas fa-stamp"></i></div>
+                <div class="judge-submission-banner__content">
+                    <div class="judge-submission-banner__title flex-between items-c flex-wrap gap-2">
+                        <div>
+                            Evaluation Officially Finalized &amp; Submitted
+                            <span class="judge-submission-badge" id="judgeSubmissionTimeBadge"><i class="fas fa-clock"></i> Finalized</span>
+                        </div>
+                        <button type="button" class="btn btn-xs btn-outline" id="btnJudgeReopenDesk" onclick="handleReopenEvaluationByJudge()" style="border-color: rgba(255,255,255,0.25); color: inherit; border-radius: var(--vip-radius-pill);" title="Reopen scoring desk to revise marks">
+                            <i class="fas fa-unlock-alt mr-1"></i> Reopen for Revision
+                        </button>
+                    </div>
+                    <div class="judge-submission-banner__desc">
+                        Your marks for this programme have been officially submitted and committed to festival records. If you need to make adjustments, tap <strong>Reopen for Revision</strong> above.
+                    </div>
+                </div>
+            </div>
+
+            <!-- Admin Reopened / Revision Mode Banner -->
+            <div id="judgeRevisionBanner" class="hidden judge-revision-banner mb-3 no-print">
+                <div class="judge-revision-banner__icon"><i class="fas fa-unlock-alt"></i></div>
+                <div class="judge-revision-banner__content">
+                    <div class="judge-revision-banner__title">
+                        Evaluation Reopened for Revision
+                    </div>
+                    <div class="judge-revision-banner__desc">
+                        Admin has unlocked this programme for you to review and adjust marks. Once adjustments are complete, click <strong>Re-Submit Evaluation</strong> below to finalize.
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- ===================================================================== -->
+        <!-- TAB 1: ASSIGNED PROGRAMMES HUB (Screen 1)                             -->
+        <!-- ===================================================================== -->
+        <div id="judgeView_programmes" class="judge-tab-view is-active container stagger">
+            <div id="judgeDashboardView">
+                <!-- Hub Executive Cockpit -->
+                <div class="judge-hub-header judge-hub-cockpit">
+                    <div class="judge-hub-welcome">
+                        <div class="judge-hub-avatar-circle">
+                            <i class="fas fa-gavel"></i>
+                        </div>
+                        <div>
+                            <div class="judge-hub-welcome-badge">
+                                <i class="fas fa-clipboard-check"></i> OFFICIAL EVALUATION DESK
+                            </div>
+                            <h1 class="judge-hub-welcome-title">Assigned Programmes</h1>
+                            <p class="judge-hub-welcome-sub">
+                                Welcome, <strong id="hubWelcomeJudgeName">Evaluator</strong> · Tap any programme to launch scoring
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- Session Metrics Strip -->
+                    <div class="judge-hub-metrics" id="judgeHubStatsStrip">
+                        <div class="judge-hub-metric-card">
+                            <div class="judge-hub-metric-icon judge-hub-metric-icon--events">
+                                <i class="fas fa-layer-group"></i>
+                            </div>
+                            <div>
+                                <div class="judge-hub-metric-val font-mono" id="hubStatEvents">0</div>
+                                <div class="judge-hub-metric-lbl">Assigned</div>
+                            </div>
+                        </div>
+                        <div class="judge-hub-metric-card">
+                            <div class="judge-hub-metric-icon judge-hub-metric-icon--cands">
+                                <i class="fas fa-users"></i>
+                            </div>
+                            <div>
+                                <div class="judge-hub-metric-val font-mono" id="hubStatCandidates">0</div>
+                                <div class="judge-hub-metric-lbl">Candidates</div>
+                            </div>
+                        </div>
+                        <div class="judge-hub-metric-card">
+                            <div class="judge-hub-metric-icon judge-hub-metric-icon--rate">
+                                <i class="fas fa-circle-check"></i>
+                            </div>
+                            <div>
+                                <div class="judge-hub-metric-val font-mono" id="hubStatCompleted">0%</div>
+                                <div class="judge-hub-metric-lbl">Evaluated</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Hub Filter & Search Bar -->
+                <div class="judge-hub-filter-bar no-print">
+                    <div class="flex items-c gap-2 flex-wrap">
+                        <div class="judge-hub-filter-pills" id="progSectionFilterPills">
+                            <button type="button" class="judge-filter-pill-btn is-active" data-sec="all" onclick="setProgSectionFilter('all')">All Sections</button>
+                            <button type="button" class="judge-filter-pill-btn" data-sec="prime" onclick="setProgSectionFilter('prime')">Prime</button>
+                            <button type="button" class="judge-filter-pill-btn" data-sec="core" onclick="setProgSectionFilter('core')">Core</button>
+                            <button type="button" class="judge-filter-pill-btn" data-sec="public" onclick="setProgSectionFilter('public')">Public</button>
+                        </div>
+                        <div class="judge-hub-filter-pills" id="progTypeFilterPills">
+                            <button type="button" class="judge-filter-pill-btn is-active" data-typ="all" onclick="setProgTypeFilter('all')">All Types</button>
+                            <button type="button" class="judge-filter-pill-btn" data-typ="stage" onclick="setProgTypeFilter('stage')">Stage</button>
+                            <button type="button" class="judge-filter-pill-btn" data-typ="non-stage" onclick="setProgTypeFilter('non-stage')">Non-Stage</button>
+                            <button type="button" class="judge-filter-pill-btn" data-typ="group" onclick="setProgTypeFilter('group')">Group</button>
+                            <button type="button" class="judge-filter-pill-btn" data-typ="non-quota" onclick="setProgTypeFilter('non-quota')">Non-Quota</button>
+                        </div>
+                    </div>
+                    <div class="judge-hub-search-box">
+                        <i class="fas fa-search"></i>
+                        <input type="text" class="judge-hub-search-input" placeholder="Search programmes..." oninput="handleSearchProg(this.value)" autocomplete="off">
+                    </div>
+                </div>
+
+                <!-- Dynamic Grid for Programme Cards -->
+                <div id="judgeProgCardGrid" class="judge-prog-grid mb-8">
+                    <!-- Populated dynamically with .judge-event-card -->
+                </div>
+            </div>
+        </div>
+
+        <!-- ===================================================================== -->
+        <!-- TAB 2: LIVE STAGE COCKPIT & CHRONOMETER (Screen 2)                    -->
+        <!-- ===================================================================== -->
+        <div id="judgeView_timer" class="judge-tab-view container stagger hidden" style="display:none !important;" aria-hidden="true">
+            <!-- Stage Cockpit Console Card -->
+            
+
+            <!-- Fallback elements for dedicated big clock compatibility -->
+            <div style="display:none;" aria-hidden="true">
+                <span id="clockTabActiveCandidate"></span>
+                <span id="judgeTimerClockBig"></span>
+                <button id="btnJudgeTimerStartBig"></button>
+                <button id="btnJudgeTimerPauseBig"></button>
+                <button id="btnJudgeTimerStopBig"></button>
+                <div id="judgeStageProgressFillBig"></div>
+            </div>
+        </div>
+
+        <!-- ===================================================================== -->
+        <!-- TAB 3: CANDIDATE EVALUATION WORKSPACE (Screen 3)                      -->
+        <!-- ===================================================================== -->
+        <div id="judgeView_scoring" class="judge-tab-view container stagger hidden">
+            <div id="judgeDeskView">
+                <!-- Evaluation Workspace Card -->
+                <div class="judge-stage-console card no-print mb-6" id="judgeTimerCardContainer">
+                <div class="judge-stage-console__header flex-between items-c flex-wrap gap-2">
+                    <div class="flex items-c gap-2 flex-wrap">
+                        <span class="stage-venue-badge font-mono font-700" id="judgeVenueBadge">
+                            <i class="fas fa-map-marker-alt text-amber mr-1"></i> MAIN STAGE
+                        </span>
+                        <div class="active-candidate-banner is-idle" id="judgeActiveCandidateText">
+                            <div class="ac-badge-pill ac-badge--idle">
+                                <i class="fas fa-microphone-slash mr-1"></i>
+                                <span class="ac-badge-text">STAGE READY</span>
+                            </div>
+                            <span class="ac-idle-text text-muted">Ready for Candidate</span>
+                        </div>
+                    </div>
+                    <div class="flex items-c gap-2 flex-wrap">
+                        <span class="badge badge-blue font-mono font-700 fs-12" id="lblTimerMode">5+1 MIN</span>
+                        <span id="lblStdTime" class="hidden">5</span>
+                        <span id="lblGraceTime" class="hidden">1</span>
+                        <span id="judgeProgTypeBadge" class="hidden">STAGE EVENT</span>
+                        
+                        <!-- Layout View Switcher -->
+                        <div class="judge-timer-view-switcher" id="judgeTimerViewSwitcher" role="group" aria-label="Timer layout">
+                            <button type="button" class="btn-timer-view is-active" id="btnTimerViewDual" onclick="setJudgeTimerViewMode('dual')" title="Split View: Analog + Digital">
+                                <i class="fas fa-columns"></i> <span>Dual</span>
+                            </button>
+                            <button type="button" class="btn-timer-view" id="btnTimerViewDigital" onclick="setJudgeTimerViewMode('digital')" title="Digital Focus: Maximize Digital Readout">
+                                <i class="fas fa-stopwatch"></i> <span>Digital</span>
+                            </button>
+                            <button type="button" class="btn-timer-view" id="btnTimerViewAnalog" onclick="setJudgeTimerViewMode('analog')" title="Analog Focus: Maximize Analog Chronometer">
+                                <i class="fas fa-clock"></i> <span>Analog</span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Timer Cockpit Body: Analog Chronometer Gauge + Digital Telemetry HUD -->
+                <div class="judge-stage-console__body">
+                    <div class="judge-timer-cockpit" id="judgeTimerCockpit">
+                        
+                        <!-- LEFT PANE: Precision SVG Analog Chronometer Gauge -->
+                        <div class="judge-analog-stage" id="judgeAnalogStageWrap">
+                            <div class="analog-chronometer-bezel" id="analogChronometerBezel">
+                                <div class="analog-ambient-glow" id="analogAmbientGlow"></div>
+                                
+                                <svg class="analog-clock-svg" id="analogClockSvg" viewBox="0 0 220 220" width="220" height="220" aria-label="Analog Stage Chronometer">
+                                    <defs>
+                                        <radialGradient id="dialFaceGradient" cx="50%" cy="50%" r="50%">
+                                            <stop offset="0%" class="dial-stop-center" />
+                                            <stop offset="78%" class="dial-stop-mid" />
+                                            <stop offset="100%" class="dial-stop-edge" />
+                                        </radialGradient>
+                                        
+                                        <linearGradient id="bezelMetallicGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                                            <stop offset="0%" stop-color="rgba(255,255,255,0.45)" />
+                                            <stop offset="35%" stop-color="rgba(255,255,255,0.12)" />
+                                            <stop offset="50%" stop-color="rgba(0,0,0,0.18)" />
+                                            <stop offset="85%" stop-color="rgba(255,255,255,0.22)" />
+                                            <stop offset="100%" stop-color="rgba(0,0,0,0.35)" />
+                                        </linearGradient>
+
+                                        <linearGradient id="analogProgressGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                                            <stop offset="0%" id="analogArcStop1" stop-color="#10b981" />
+                                            <stop offset="100%" id="analogArcStop2" stop-color="#059669" />
+                                        </linearGradient>
+
+                                        <filter id="analogGlowFilter" x="-25%" y="-25%" width="150%" height="150%">
+                                            <feGaussianBlur stdDeviation="3.5" result="blur" />
+                                            <feMerge>
+                                                <feMergeNode in="blur" />
+                                                <feMergeNode in="SourceGraphic" />
+                                            </feMerge>
+                                        </filter>
+
+                                        <filter id="analogHandShadow" x="-30%" y="-30%" width="160%" height="160%">
+                                            <feDropShadow dx="0.8" dy="1.6" stdDeviation="1.8" flood-opacity="0.35" />
+                                        </filter>
+                                    </defs>
+
+                                    <!-- 1. Outer Chassis & Metallic Bezel -->
+                                    <circle cx="110" cy="110" r="107" class="analog-bezel-rim" stroke="url(#bezelMetallicGrad)" stroke-width="4" fill="none" />
+                                    <circle cx="110" cy="110" r="104" class="analog-bezel-groove" />
+                                    <circle cx="110" cy="110" r="99" class="analog-dial-bg" fill="url(#dialFaceGradient)" />
+
+                                    <!-- 2. Circular Radial Progress Arc -->
+                                    <circle cx="110" cy="110" r="82" class="analog-progress-rail" fill="none" stroke-width="6" />
+                                    <circle cx="110" cy="110" r="82" id="judgeAnalogProgressArc" class="analog-progress-fill" fill="none" stroke="url(#analogProgressGrad)" stroke-width="6" stroke-linecap="round" stroke-dasharray="515.22" stroke-dashoffset="515.22" transform="rotate(-90 110 110)" filter="url(#analogGlowFilter)" />
+
+                                    <!-- 3. Precision Perimeter Ticks (60 ticks) -->
+                                    <g class="analog-ticks" id="analogTicks">
+                                        <line x1="110" y1="14" x2="110" y2="23" transform="rotate(0 110 110)" class="tick tick--major" />
+                                        <line x1="110" y1="16" x2="110" y2="21" transform="rotate(6 110 110)" class="tick tick--minor" />
+                                        <line x1="110" y1="16" x2="110" y2="21" transform="rotate(12 110 110)" class="tick tick--minor" />
+                                        <line x1="110" y1="16" x2="110" y2="21" transform="rotate(18 110 110)" class="tick tick--minor" />
+                                        <line x1="110" y1="16" x2="110" y2="21" transform="rotate(24 110 110)" class="tick tick--minor" />
+                                        <line x1="110" y1="14" x2="110" y2="23" transform="rotate(30 110 110)" class="tick tick--major" />
+                                        <line x1="110" y1="16" x2="110" y2="21" transform="rotate(36 110 110)" class="tick tick--minor" />
+                                        <line x1="110" y1="16" x2="110" y2="21" transform="rotate(42 110 110)" class="tick tick--minor" />
+                                        <line x1="110" y1="16" x2="110" y2="21" transform="rotate(48 110 110)" class="tick tick--minor" />
+                                        <line x1="110" y1="16" x2="110" y2="21" transform="rotate(54 110 110)" class="tick tick--minor" />
+                                        <line x1="110" y1="14" x2="110" y2="23" transform="rotate(60 110 110)" class="tick tick--major" />
+                                        <line x1="110" y1="16" x2="110" y2="21" transform="rotate(66 110 110)" class="tick tick--minor" />
+                                        <line x1="110" y1="16" x2="110" y2="21" transform="rotate(72 110 110)" class="tick tick--minor" />
+                                        <line x1="110" y1="16" x2="110" y2="21" transform="rotate(78 110 110)" class="tick tick--minor" />
+                                        <line x1="110" y1="16" x2="110" y2="21" transform="rotate(84 110 110)" class="tick tick--minor" />
+                                        <line x1="110" y1="14" x2="110" y2="23" transform="rotate(90 110 110)" class="tick tick--major" />
+                                        <line x1="110" y1="16" x2="110" y2="21" transform="rotate(96 110 110)" class="tick tick--minor" />
+                                        <line x1="110" y1="16" x2="110" y2="21" transform="rotate(102 110 110)" class="tick tick--minor" />
+                                        <line x1="110" y1="16" x2="110" y2="21" transform="rotate(108 110 110)" class="tick tick--minor" />
+                                        <line x1="110" y1="16" x2="110" y2="21" transform="rotate(114 110 110)" class="tick tick--minor" />
+                                        <line x1="110" y1="14" x2="110" y2="23" transform="rotate(120 110 110)" class="tick tick--major" />
+                                        <line x1="110" y1="16" x2="110" y2="21" transform="rotate(126 110 110)" class="tick tick--minor" />
+                                        <line x1="110" y1="16" x2="110" y2="21" transform="rotate(132 110 110)" class="tick tick--minor" />
+                                        <line x1="110" y1="16" x2="110" y2="21" transform="rotate(138 110 110)" class="tick tick--minor" />
+                                        <line x1="110" y1="16" x2="110" y2="21" transform="rotate(144 110 110)" class="tick tick--minor" />
+                                        <line x1="110" y1="14" x2="110" y2="23" transform="rotate(150 110 110)" class="tick tick--major" />
+                                        <line x1="110" y1="16" x2="110" y2="21" transform="rotate(156 110 110)" class="tick tick--minor" />
+                                        <line x1="110" y1="16" x2="110" y2="21" transform="rotate(162 110 110)" class="tick tick--minor" />
+                                        <line x1="110" y1="16" x2="110" y2="21" transform="rotate(168 110 110)" class="tick tick--minor" />
+                                        <line x1="110" y1="16" x2="110" y2="21" transform="rotate(174 110 110)" class="tick tick--minor" />
+                                        <line x1="110" y1="14" x2="110" y2="23" transform="rotate(180 110 110)" class="tick tick--major" />
+                                        <line x1="110" y1="16" x2="110" y2="21" transform="rotate(186 110 110)" class="tick tick--minor" />
+                                        <line x1="110" y1="16" x2="110" y2="21" transform="rotate(192 110 110)" class="tick tick--minor" />
+                                        <line x1="110" y1="16" x2="110" y2="21" transform="rotate(198 110 110)" class="tick tick--minor" />
+                                        <line x1="110" y1="16" x2="110" y2="21" transform="rotate(204 110 110)" class="tick tick--minor" />
+                                        <line x1="110" y1="14" x2="110" y2="23" transform="rotate(210 110 110)" class="tick tick--major" />
+                                        <line x1="110" y1="16" x2="110" y2="21" transform="rotate(216 110 110)" class="tick tick--minor" />
+                                        <line x1="110" y1="16" x2="110" y2="21" transform="rotate(222 110 110)" class="tick tick--minor" />
+                                        <line x1="110" y1="16" x2="110" y2="21" transform="rotate(228 110 110)" class="tick tick--minor" />
+                                        <line x1="110" y1="16" x2="110" y2="21" transform="rotate(234 110 110)" class="tick tick--minor" />
+                                        <line x1="110" y1="14" x2="110" y2="23" transform="rotate(240 110 110)" class="tick tick--major" />
+                                        <line x1="110" y1="16" x2="110" y2="21" transform="rotate(246 110 110)" class="tick tick--minor" />
+                                        <line x1="110" y1="16" x2="110" y2="21" transform="rotate(252 110 110)" class="tick tick--minor" />
+                                        <line x1="110" y1="16" x2="110" y2="21" transform="rotate(258 110 110)" class="tick tick--minor" />
+                                        <line x1="110" y1="16" x2="110" y2="21" transform="rotate(264 110 110)" class="tick tick--minor" />
+                                        <line x1="110" y1="14" x2="110" y2="23" transform="rotate(270 110 110)" class="tick tick--major" />
+                                        <line x1="110" y1="16" x2="110" y2="21" transform="rotate(276 110 110)" class="tick tick--minor" />
+                                        <line x1="110" y1="16" x2="110" y2="21" transform="rotate(282 110 110)" class="tick tick--minor" />
+                                        <line x1="110" y1="16" x2="110" y2="21" transform="rotate(288 110 110)" class="tick tick--minor" />
+                                        <line x1="110" y1="16" x2="110" y2="21" transform="rotate(294 110 110)" class="tick tick--minor" />
+                                        <line x1="110" y1="14" x2="110" y2="23" transform="rotate(300 110 110)" class="tick tick--major" />
+                                        <line x1="110" y1="16" x2="110" y2="21" transform="rotate(306 110 110)" class="tick tick--minor" />
+                                        <line x1="110" y1="16" x2="110" y2="21" transform="rotate(312 110 110)" class="tick tick--minor" />
+                                        <line x1="110" y1="16" x2="110" y2="21" transform="rotate(318 110 110)" class="tick tick--minor" />
+                                        <line x1="110" y1="16" x2="110" y2="21" transform="rotate(324 110 110)" class="tick tick--minor" />
+                                        <line x1="110" y1="14" x2="110" y2="23" transform="rotate(330 110 110)" class="tick tick--major" />
+                                        <line x1="110" y1="16" x2="110" y2="21" transform="rotate(336 110 110)" class="tick tick--minor" />
+                                        <line x1="110" y1="16" x2="110" y2="21" transform="rotate(342 110 110)" class="tick tick--minor" />
+                                        <line x1="110" y1="16" x2="110" y2="21" transform="rotate(348 110 110)" class="tick tick--minor" />
+                                        <line x1="110" y1="16" x2="110" y2="21" transform="rotate(354 110 110)" class="tick tick--minor" />
+                                    </g>
+
+                                    <!-- 4. Cardinal Numerals -->
+                                    <g class="analog-numerals">
+                                        <text x="110" y="34" class="numeral">60</text>
+                                        <text x="186" y="114" class="numeral">15</text>
+                                        <text x="110" y="193" class="numeral">30</text>
+                                        <text x="34" y="114" class="numeral">45</text>
+                                    </g>
+
+                                    <!-- 5. Inner Sub-Track & Typography -->
+                                    <circle cx="110" cy="110" r="48" class="analog-sub-track" fill="none" stroke-width="1" stroke-dasharray="2 3" />
+                                    <text x="110" y="90" class="analog-dial-label">STAGE CHRONO</text>
+                                    <text x="110" y="134" class="analog-dial-phase" id="analogDialPhaseText">STANDBY</text>
+
+                                    <!-- 6. Minute Indicator Hand -->
+                                    <g id="judgeAnalogMinuteHand" class="analog-hand analog-hand--minute" style="transform-origin: 110px 110px;" filter="url(#analogHandShadow)">
+                                        <path d="M 110 118 L 107 110 L 108.5 62 L 110 52 L 111.5 62 L 113 110 Z" class="minute-hand-body" />
+                                        <line x1="110" y1="108" x2="110" y2="60" class="minute-hand-spine" />
+                                    </g>
+
+                                    <!-- 7. Sweeping Second Hand -->
+                                    <g id="judgeAnalogSecondHand" class="analog-hand analog-hand--second" style="transform-origin: 110px 110px;" filter="url(#analogHandShadow)">
+                                        <path d="M 110 134 L 108 126 L 108.5 116 L 111.5 116 L 112 126 Z" class="second-hand-tail" />
+                                        <circle cx="110" cy="128" r="3.2" class="second-hand-counterweight" />
+                                        <line x1="110" y1="116" x2="110" y2="28" class="second-hand-blade" stroke-width="2" stroke-linecap="round" />
+                                        <polygon points="110,23 107.5,31 112.5,31" class="second-hand-tip" />
+                                    </g>
+
+                                    <!-- 8. Center Jewel Pivot Boss -->
+                                    <circle cx="110" cy="110" r="7" class="analog-boss-rim" />
+                                    <circle cx="110" cy="110" r="4.5" class="analog-boss-cap" />
+                                    <circle cx="110" cy="110" r="2" class="analog-boss-jewel" id="analogBossJewel" />
+                                </svg>
+                            </div>
+                        </div>
+
+                        <!-- RIGHT PANE: Precision Digital Telemetry HUD -->
+                        <div class="judge-digital-stage" id="judgeDigitalStageWrap">
+                            <div class="timer-digits-dock timer-green font-mono" id="judgeTimerClock">00:00</div>
+
+                            <!-- Live Phase Capsule -->
+                            <div class="stage-phase-capsule phase-idle" id="judgeTimerPhaseBadge">
+                                <span class="stage-phase-dot" id="judgeTimerPhaseDot"></span>
+                                <span class="stage-phase-text" id="judgeTimerPhaseText">STAGE READY</span>
+                            </div>
+
+                            <!-- Telemetry Strip -->
+                            <div class="timer-telemetry-grid" id="judgeTimerTelemetry">
+                                <div class="telemetry-pill">
+                                    <span class="telemetry-pill__lbl"><i class="fas fa-play text-muted"></i> Elapsed</span>
+                                    <span class="telemetry-pill__val font-mono" id="judgeTimerElapsedVal">00:00</span>
+                                </div>
+                                <div class="telemetry-pill">
+                                    <span class="telemetry-pill__lbl"><i class="fas fa-hourglass-half text-muted"></i> Remaining</span>
+                                    <span class="telemetry-pill__val font-mono" id="judgeTimerRemainingVal">05:00</span>
+                                </div>
+                                <div class="telemetry-pill">
+                                    <span class="telemetry-pill__lbl"><i class="fas fa-sliders-h text-muted"></i> Limit</span>
+                                    <span class="telemetry-pill__val font-mono" id="judgeTimerLimitVal">5m + 1m</span>
+                                </div>
+                            </div>
+
+                            <!-- Linear Stage Progress Track -->
+                            <div class="stage-progress-track-console" title="Overall Stage Timing Progress">
+                                <div id="judgeStageProgressFill" class="stage-progress-fill" style="width: 0%;"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Timer Controls Bar -->
+                <div class="judge-stage-console__footer flex-between items-c flex-wrap gap-3">
+                    <div class="timer-console-actions flex items-c gap-2 flex-wrap">
+                        <button type="button" class="btn btn-timer-action btn-success" id="btnJudgeTimerStart" onclick="startStageTimer()" disabled title="Start Timer for Candidate on Stage">
+                            <i class="fas fa-play"></i> Start Timer
+                        </button>
+                        <button type="button" class="btn btn-timer-action btn-secondary" id="btnJudgeTimerPause" onclick="handlePauseResumeTimer()" disabled title="Pause / Resume Timer">
+                            <i class="fas fa-pause"></i> Pause
+                        </button>
+                        <button type="button" class="btn btn-timer-action btn-danger" id="btnJudgeTimerStop" onclick="stopStageTimer()" disabled title="Stop &amp; Reset Timer">
+                            <i class="fas fa-stop"></i> Stop
+                        </button>
+                        <button type="button" class="btn btn-timer-action btn-bell" id="btnJudgeTimerBell" onclick="triggerManualBell()" title="Ring Warning Bell">
+                            <i class="fas fa-bell"></i> Ring Bell
+                        </button>
+                    </div>
+                    <div class="timer-console-hints fs-12 text-muted flex items-c gap-2">
+                        <span><i class="fas fa-info-circle text-blue"></i> Use Candidate tab to call participants to stage</span>
+                    </div>
+                </div>
+            </div>
+
+                <div class="card mb-6 judge-evaluation-card">
+                    <!-- Top Toolbar: Title, Search, View Switcher & Ranks Shortcut -->
+                    <div class="card__header flex-between flex-wrap gap-3 no-print py-3 px-4">
+                        <div class="flex items-c gap-2 flex-wrap">
+                            <span class="card__title fs-15 font-700" id="tableHeaderProgTitle">
+                                <i class="fas fa-clipboard-check text-blue"></i> Candidate Evaluation
+                            </span>
+                            <span class="badge badge-blue fs-11 font-700" id="candidateCountBadge">0 Candidates</span>
+                            <span class="hidden" id="deskJudgeNameDisplay" style="display:none !important;" aria-hidden="true"></span>
+                        </div>
+                        
+                        <div class="flex items-c gap-3 flex-wrap">
+                            <!-- Candidate Search Bar (Restricted to Lot Code in Blind Mode) -->
+                            <div class="judge-search-wrap">
+                                <i class="fas fa-search judge-search-icon"></i>
+                                <input 
+                                    type="text" 
+                                    id="candidateSearchInput" 
+                                    class="judge-search-input" 
+                                    placeholder="Search by Lot Code..." 
+                                    oninput="handleSearchCandidate(this.value)"
+                                    autocomplete="off"
+                                >
+                            </div>
+
+                            <!-- Native Segmented Control: [ Deck ] vs [ Table ] -->
+                            <div class="judge-deck-view-switcher" role="group" aria-label="Candidate View Mode">
+                                <button type="button" class="judge-view-btn is-active" id="btnViewCard" onclick="setCandidateViewMode('card')" title="Touch-First Scorecard Deck">
+                                    <i class="fas fa-id-card"></i> <span>Deck</span>
+                                </button>
+                                <button type="button" class="judge-view-btn" id="btnViewTable" onclick="setCandidateViewMode('table')" title="Condensed Scoring Matrix Table">
+                                    <i class="fas fa-table-cells"></i> <span>Table</span>
+                                </button>
+                            </div>
+
+                            <!-- Standings / Ranks Preview -->
+                            <button type="button" class="btn btn-sm btn-secondary" onclick="switchJudgeTab('standings')" title="View live standings &amp; check for ties">
+                                <i class="fas fa-trophy text-amber"></i> <span>Standings</span>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Evaluation Progress & Quick Filter Pills Bar -->
+                    <div class="px-4 py-2 flex-between items-c flex-wrap gap-2 border-bottom" style="background: var(--surface-0);">
+                        <div class="flex items-c gap-1 flex-wrap" id="candidateFilterPills">
+                            <button type="button" class="btn btn-xs btn-ghost filter-pill active" data-filter="all" onclick="setCandidateFilter('all')">
+                                All <span class="badge badge-neutral fs-10 ml-05" id="countFilterAll">0</span>
+                            </button>
+                            <button type="button" class="btn btn-xs btn-ghost filter-pill" data-filter="pending" onclick="setCandidateFilter('pending')">
+                                Pending <span class="badge badge-amber fs-10 ml-05" id="countFilterPending">0</span>
+                            </button>
+                            <button type="button" class="btn btn-xs btn-ghost filter-pill" data-filter="scored" onclick="setCandidateFilter('scored')">
+                                Scored <span class="badge badge-green fs-10 ml-05" id="countFilterScored">0</span>
+                            </button>
+                            <button type="button" class="btn btn-xs btn-ghost filter-pill" data-filter="onstage" onclick="setCandidateFilter('onstage')">
+                                On Stage <span class="badge badge-blue fs-10 ml-05" id="countFilterOnStage">0</span>
+                            </button>
+                            <button type="button" class="btn btn-xs btn-ghost filter-pill" data-filter="cancelled" onclick="setCandidateFilter('cancelled')">
+                                Absent <span class="badge badge-red fs-10 ml-05" id="countFilterCancelled">0</span>
+                            </button>
+                        </div>
+                        <div class="fs-12 text-muted" id="evalProgressText">
+                            Evaluation: 0 / 0 Completed
+                        </div>
+                    </div>
+
+                    <!-- Linear Progress Bar -->
+                    <div class="stage-progress-track-console" style="height: 3px; border-radius: 0;">
+                        <div id="evalProgressFill" class="stage-progress-fill" style="width: 0%; height: 3px;"></div>
+                    </div>
+
+                    <!-- Non-Lot Full Blind Notice Banner -->
+                    <div id="judgeBlindModeNoticeBanner" class="hidden px-4 pt-3">
+                        <div class="judge-blind-notice-banner">
+                            <i class="fas fa-info-circle"></i>
+                            <span id="judgeBlindModeNoticeText">Non-Lot Competition: Full Blind mode automatically adapted to Chest No Only because Lot codes are not used. Candidate Names &amp; Teams remain strictly hidden.</span>
+                        </div>
+                    </div>
+
+                    <!-- VIEW 1: TOUCH-FIRST CANDIDATE SCORECARDS DECK (iPad / Tablet Focus) -->
+                    <div id="judgeCardViewWrapper" class="judge-scorecard-grid p-4">
+                        <!-- Populated dynamically with .candidate-scorecard -->
+                    </div>
+
+                    <!-- VIEW 2: CONDENSED MATRIX TABLE (Desktop / Fast Audit Mode) -->
+                    <div id="judgeTableViewWrapper" class="table-responsive hidden">
+                        <table class="table judge-table">
+                            <thead id="judgeTableHeader">
+                                <tr>
+                                    <th style="width: 70px; text-align: center;" id="judgeMatrixLotHeader">Lot</th>
+                                    <th style="width: 90px; text-align: center;" class="candidate-secret-col">Chest No</th>
+                                    <th class="candidate-secret-col" style="min-width: 140px;">Candidate Name</th>
+                                    <th style="width: 130px; text-align: center;">Stage</th>
+                                    <th style="min-width: 320px;">Criteria Marks (Type / Tap Stepper)</th>
+                                    <th style="width: 130px; text-align: center; white-space: nowrap;" title="Total Score auto-calculated from criteria marks">
+                                        Total Score <span class="header-auto-tag no-print">AUTO</span>
+                                    </th>
+                                    <th style="width: 80px; text-align: center;" class="no-print">Action</th>
+                                </tr>
+                            </thead>
+                            <tbody id="judgeScoreTableBody"></tbody>
+                        </table>
+                    </div>
+
+                    <!-- Evaluation Finalize & Send Bar -->
+                    <div class="card__footer flex-between items-c flex-wrap gap-3 no-print py-3 px-4 border-top" style="background: var(--surface-1);">
+                        <div class="flex items-c gap-2 text-muted fs-13">
+                            <i class="fas fa-check-circle text-green fs-16"></i>
+                            <span id="judgeDeskStatusHint">Marks are saved in real time. Click <strong>Send Evaluation</strong> when all candidates are scored.</span>
+                        </div>
+                        <div class="flex items-c gap-2">
+                            <button type="button" class="btn btn-success font-700 px-4 py-2 flex items-c gap-2 shadow-sm" id="btnSendEvaluation" onclick="handleSendEvaluation()" title="Submit &amp; Finalize Marks">
+                                <i class="fas fa-paper-plane"></i> Send Evaluation
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Hidden Backward-Compatibility Anchors -->
+                <div id="judgeDeskHeaderMeta" style="display:none;"></div>
+                <div id="judgeCriteriaBanner" style="display:none;"><span id="judgeCriteriaListText"></span></div>
+                <div id="judgeProgMetaPills" style="display:none;"></div>
+                <span id="judgeTimerWatcherBadge" style="display:none;"></span>
+            </div>
+
+            <!-- Fallback elements for dedicated big clock compatibility -->
+            <div style="display:none;" aria-hidden="true">
+                <span id="clockTabActiveCandidate"></span>
+                <span id="judgeTimerClockBig"></span>
+                <button id="btnJudgeTimerStartBig"></button>
+                <button id="btnJudgeTimerPauseBig"></button>
+                <button id="btnJudgeTimerStopBig"></button>
+                <div id="judgeStageProgressFillBig"></div>
+            </div>
+        </div>
+        <!-- ===================================================================== -->
+        <!-- TAB 4: PROGRAMME EVENT GUIDE & RULEBOOK                               -->
+        <!-- ===================================================================== -->
+        <div id="judgeView_guide" class="judge-tab-view container stagger hidden">
+            <div class="judge-guide-panel">
+                <!-- Guide Header -->
+                <div class="flex-between items-c flex-wrap gap-3 mb-4">
+                    <div>
+                        <div class="flex items-c gap-2 flex-wrap">
+                            <span class="fs-20 font-800 text-0" id="guideProgTitle">
+                                <i class="fas fa-book-open text-blue mr-1"></i> Event Guide &amp; Criteria
+                            </span>
+                            <span class="stage-venue-badge font-mono font-700" id="guideVenueBadge">MAIN STAGE</span>
+                            <span class="badge badge-blue font-700" id="guideCodeBadge">EVENT</span>
+                        </div>
+                        <div class="text-muted fs-13 mt-1" id="guideProgMeta">Official Rubrics, Scoring Criteria &amp; Adjudication Guidelines</div>
+                    </div>
+                    <div class="flex items-c gap-2">
+                        <button type="button" class="btn btn-sm btn-outline" onclick="switchJudgeTab('scoring')">
+                            <i class="fas fa-arrow-left"></i> Evaluation Desk
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Empty Selection State (When no programme selected) -->
+                <div id="guideEmptyState" class="card text-center p-6 hidden">
+                    <div class="fs-36 text-muted mb-3"><i class="fas fa-calendar-check"></i></div>
+                    <div class="fs-16 font-700 text-0 mb-1">No Programme Selected</div>
+                    <p class="text-muted fs-13 mb-4" style="max-width: 440px; margin: 0 auto 16px auto;">Please select a programme from your assigned list to view its official criteria, topics, and competition rules.</p>
+                    <button type="button" class="btn btn-primary" onclick="switchJudgeTab('events')">
+                        <i class="fas fa-layer-group mr-1"></i> Browse Assigned Programmes
+                    </button>
+                </div>
+
+                <!-- Active Guide Content (When programme is selected) -->
+                <div id="guideContentWrapper">
+                    <!-- Topics & Competition Prompt Card -->
+                    <div class="card mb-4" id="guideTopicCard">
+                        <div class="card-header flex items-c gap-2 py-3 px-4 border-bottom">
+                            <i class="fas fa-lightbulb text-amber fs-16"></i>
+                            <span class="font-700 fs-14 text-0">Competition Topic &amp; Guidelines</span>
+                        </div>
+                        <div class="card-body p-4" id="guideTopicBody">
+                            <div class="guide-topic-box p-3 rounded" id="guideTopicContent">
+                                <div class="font-600 text-0 fs-14 mb-1" id="guideTopicTitle">General Event Topic</div>
+                                <div class="text-muted fs-13 leading-relaxed" id="guideTopicDesc">Official guidelines and prompt rules for this competition.</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Evaluation Criteria Breakdown Grid -->
+                    <div class="card mb-4" id="guideCriteriaCard">
+                        <div class="card-header flex-between items-c py-3 px-4 border-bottom">
+                            <div class="flex items-c gap-2">
+                                <i class="fas fa-scale-balanced text-blue fs-16"></i>
+                                <span class="font-700 fs-14 text-0">Official Marking Criteria &amp; Weightage</span>
+                            </div>
+                            <span class="badge badge-indigo font-mono font-700" id="guideCriteriaTotalBadge">Total: 10 Pts</span>
+                        </div>
+                        <div class="card-body p-4">
+                            <div class="guide-criteria-grid" id="guideCriteriaList">
+                                <!-- Populated dynamically by renderEventGuideView() -->
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Competition Rules & Grading Regulations -->
+                    <div class="card mb-4" id="guideRulesCard">
+                        <div class="card-header flex items-c gap-2 py-3 px-4 border-bottom">
+                            <i class="fas fa-gavel text-indigo fs-16"></i>
+                            <span class="font-700 fs-14 text-0">Adjudication &amp; Competition Regulations</span>
+                        </div>
+                        <div class="card-body p-4">
+                            <div class="guide-specs-grid" id="guideRulesGrid">
+                                <!-- Populated dynamically by renderEventGuideView() -->
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Adjudicator Ethical Code & Integrity Banner -->
+                    <div class="guide-audit-bar mb-4">
+                        <div class="flex items-c gap-2">
+                            <i class="fas fa-shield-halved text-blue fs-15"></i>
+                            <span class="fs-13 font-700 text-0">Adjudication Audit Trail Active</span>
+                        </div>
+                        <div class="fs-12 text-muted">All score submissions are cryptographically timestamped and committed to central festival records. Once finalized, marks cannot be altered without central administrative authorization.</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- ===================================================================== -->
+        <!-- LEGACY STANDINGS & PODIUM REVIEW (Preserved for backward-compat)     -->
+        <!-- ===================================================================== -->
+        <div id="judgeView_standings" class="judge-tab-view container stagger hidden">
+            <div class="judge-standings-panel">
+                <div class="flex-between items-c flex-wrap gap-3 mb-4">
+                    <div>
+                        <div class="flex items-c gap-2">
+                            <span class="fs-18 font-800 text-0"><i class="fas fa-trophy text-amber mr-1"></i> Live Evaluation Standings</span>
+                            <span class="badge badge-blue fs-11 font-700" id="judgeStandingsCountBadge">0 Evaluated</span>
+                        </div>
+                        <div class="text-muted fs-12 mt-1" id="standingsProgMeta">Official Ranked Results &amp; Podium Preview</div>
+                    </div>
+                    <div class="flex items-c gap-2">
+                        <button type="button" class="btn btn-sm btn-outline" onclick="switchJudgeTab('scoring')">
+                            <i class="fas fa-arrow-left"></i> Back to Candidate Deck
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Hidden title anchor for JS compatibility -->
+                <span id="standingsProgTitle" class="hidden"></span>
+
+                <!-- Tie Detected Warning Alert -->
+                <div id="judgeStandingsTieAlert" class="infobar infobar-amber mb-4 hidden">
+                    <i class="fas fa-exclamation-triangle infobar__icon"></i>
+                    <div class="infobar__body">
+                        <div class="infobar__title">Tie Detected</div>
+                        <span id="judgeStandingsTieMessage">Two or more candidates share the same score. Review criteria if distinction is required.</span>
+                    </div>
+                </div>
+
+                <!-- Gold, Silver, Bronze Podium Preview Strip -->
+                <div class="judge-podium-strip" id="podiumSummaryStrip">
+                    <!-- Populated dynamically by renderStandingsTabView() -->
+                </div>
+
+                <!-- Detailed Standings Table -->
+                <div class="table-responsive mb-4">
+                    <table class="table judge-table">
+                        <thead id="judgeStandingsTableHeader">
+                            <tr>
+                                <th style="width: 70px; text-align: center;">Rank</th>
+                                <th style="width: 80px; text-align: center;" id="judgeStandingsLotHeader">Lot</th>
+                                <th style="width: 90px; text-align: center;" class="candidate-secret-col candidate-chest-col">Chest No</th>
+                                <th class="candidate-secret-col candidate-name-col" style="min-width: 140px;">Candidate Name</th>
+                                <th>Criteria Breakdown</th>
+                                <th style="width: 110px; text-align: center;">Stage Duration</th>
+                                <th style="width: 120px; text-align: center;">My Total Score</th>
+                            </tr>
+                        </thead>
+                        <tbody id="judgeStandingsTableBody"></tbody>
+                    </table>
+                </div>
+
+                <!-- Finalize Bar from Standings -->
+                <div class="flex-between items-c flex-wrap gap-3 pt-4 border-top">
+                    <div class="text-muted fs-12">
+                        <i class="fas fa-shield-alt text-blue mr-1"></i> Ranks are generated strictly from your evaluation markings.
+                    </div>
+                    <button type="button" class="btn btn-success font-700 px-4 py-2 flex items-c gap-2" onclick="handleSendEvaluation()">
+                        <i class="fas fa-paper-plane"></i> Finalize &amp; Submit Evaluation
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- ===================================================================== -->
+        <!-- TAB 5: INTEGRATED VIP DESK COMMS (Screen 5)                           -->
+        <!-- ===================================================================== -->
+        <div id="judgeView_comms" class="judge-tab-view container stagger hidden">
+            <div class="judge-comms-integrated">
+                <!-- Desk Header -->
+                <div class="judge-comms-integrated__header">
+                    <div class="flex items-c gap-3">
+                        <div class="chat-drawer-avatar">
+                            <i class="fas fa-user-shield"></i>
+                        </div>
+                        <div>
+                            <div class="font-700 fs-15 text-0">Central Administration Desk</div>
+                            <div class="fs-12 text-muted flex items-c gap-1">
+                                <span class="chat-drawer-status-dot"></span> Official 1-on-1 Adjudication Channel
+                            </div>
+                        </div>
+                    </div>
+                    <div class="flex items-c gap-2">
+                        <button type="button" class="btn btn-sm btn-call-admin font-700" onclick="triggerCallAdmin()" title="Ring Central Admin immediately">
+                            <i class="fas fa-headset"></i> Call Admin
+                        </button>
+                        <button type="button" class="btn btn-sm btn-ghost" onclick="openJudgeCommsDrawer()" title="View Broadcast Announcements Archive">
+                            <i class="fas fa-bullhorn text-blue"></i> Broadcasts
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Integrated Message Feed -->
+                <div class="judge-comms-integrated__body" id="judgeChatThreadBodyIntegrated">
+                    <!-- Populated dynamically and synced with judgeChatThreadBody -->
+                </div>
+
+                <!-- Integrated Composer -->
+                <div class="judge-comms-integrated__footer">
+                    <div class="chat-drawer-input-row">
+                        <textarea id="judgeChatInputIntegrated" class="chat-drawer-input" rows="1" placeholder="Type private message to Central Admin..." onkeydown="handleJudgeChatInputKeyDownIntegrated(event)"></textarea>
+                        <button type="button" class="chat-drawer-send-btn" id="judgeChatSendBtnIntegrated" onclick="sendJudgeChatMessageIntegrated()" title="Send Private Message">
+                            <i class="fas fa-paper-plane"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- ===================================================================== -->
+    <!-- FLOATING NATIVE TAB BAR (iOS / iPadOS Glass Dock)                     -->
+    <!-- ===================================================================== -->
+    <nav class="judge-native-dock no-print" aria-label="Evaluation Console Navigation Dock">
+        <button type="button" class="judge-dock-tab is-active active" data-tab="events" onclick="switchJudgeTab('events')" title="Assigned Programmes">
+            <i class="fas fa-layer-group"></i>
+            <span>Programmes</span>
+        </button>
+        <button type="button" class="judge-dock-tab" data-tab="scoring" onclick="switchJudgeTab('scoring')" title="Live Stage Timer &amp; Candidate Grading Desk">
+            <i class="fas fa-clipboard-check"></i>
+            <span>Evaluation Desk</span>
+        </button>
+        <button type="button" class="judge-dock-tab" data-tab="guide" onclick="switchJudgeTab('guide')" title="Programme Guidelines, Criteria &amp; Competition Rules">
+            <i class="fas fa-book-open"></i>
+            <span>Event Guide</span>
+        </button>
+        <button type="button" class="judge-dock-tab" data-tab="comms" onclick="switchJudgeTab('comms')" title="Direct Chat with Admin">
+            <i class="fas fa-comments"></i>
+            <span>Desk Comms</span>
+            <span class="notif-badge-bubble" id="judgeDockChatBadge" style="display: none; background: var(--blue);">0</span>
+        </button>
+    </nav>
+
+    <!-- ===================================================================== -->
+    <!-- MODALS & DRAWERS (Preserving All Operational Features)                -->
+    <!-- ===================================================================== -->
+
+    <!-- Criteria Wise Evaluation Modal -->
+    <div id="criteriaScoreModal" class="modal-overlay hidden">
+        <div class="modal-dialog eval-modal-dialog" style="max-width: 580px;">
+            <div class="eval-modal-header">
+                <div class="eval-modal-title-group">
+                    <div class="eval-modal-icon"><i class="fas fa-gavel"></i></div>
+                    <div>
+                        <h3 class="eval-modal-title">Candidate Evaluation</h3>
+                        <div class="eval-modal-subtitle" id="evalModalProgName">Official Scoring Sheet</div>
+                    </div>
+                </div>
+                <button type="button" class="modal-close-btn eval-modal-close-btn" onclick="closeCriteriaModal()" title="Close (Esc)">&times;</button>
+            </div>
+
+            <!-- Candidate Spotlight Bar -->
+            <div class="eval-spotlight-bar">
+                <div class="eval-spotlight-candidate" id="modalCandidateSubtext"></div>
+                <div class="eval-spotlight-nav">
+                    <button type="button" class="eval-nav-btn" id="btnModalPrev" onclick="navigateCandidateModal(-1)" title="Previous Candidate">
+                        <i class="fas fa-chevron-left"></i> <span>Prev</span>
+                    </button>
+                    <span class="eval-counter-badge" id="modalCandidateCounter">1 of 1</span>
+                    <button type="button" class="eval-nav-btn" id="btnModalNext" onclick="navigateCandidateModal(1)" title="Next Candidate">
+                        <span>Next</span> <i class="fas fa-chevron-right"></i>
+                    </button>
+                </div>
+            </div>
+
+            <form id="criteriaScoreForm" onsubmit="handleSaveCriteriaScore(event, false)">
+                <input type="hidden" id="modalCurrentRegId">
+                <div id="criteriaInputsContainer" class="eval-criteria-container mb-3"></div>
+
+                <!-- Private Judge Remarks / Feedback -->
+                <div class="eval-remarks-card mb-3">
+                    <div class="eval-remarks-label">
+                        <i class="fas fa-edit"></i>
+                        <span>Judge Notes / Remarks</span>
+                        <small>(Optional private feedback)</small>
+                    </div>
+                    <textarea id="modalCandidateRemarks" class="eval-remarks-input" rows="2" placeholder="e.g. Strong clarity and expression, slight tempo drop in 2nd half..."></textarea>
+                </div>
+
+                <!-- Live Calculated Total & Grade Card -->
+                <div class="eval-total-card mb-4 modal-total-card">
+                    <div class="eval-total-left">
+                        <span class="eval-total-label">Calculated Total Score</span>
+                        <div id="modalGradeIndicator" class="eval-grade-pill eval-grade--none">Grade: —</div>
+                    </div>
+                    <div class="eval-total-right">
+                        <span id="modalLiveTotal" class="eval-total-num">0.0</span>
+                        <span id="modalLiveMax" class="eval-total-max">/ 100</span>
+                    </div>
+                </div>
+
+                <!-- Modal Footer Actions -->
+                <div class="eval-footer">
+                    <button type="button" class="eval-btn-secondary" onclick="closeCriteriaModal()">Cancel</button>
+                    <div class="eval-footer-actions">
+                        <button type="submit" class="eval-btn-save" id="btnSaveCriteriaScore">
+                            <i class="fas fa-check"></i> Save
+                        </button>
+                        <button type="button" class="eval-btn-savenext" id="btnSaveAndNextScore" onclick="handleSaveAndNextCandidate(event)">
+                            <i class="fas fa-forward"></i> Save &amp; Next <kbd class="eval-kbd">Ctrl+Enter</kbd>
+                        </button>
+                    </div>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- My Rank Preview Modal (Standalone modal preview) -->
+    <div id="judgeRankPreviewModal" class="modal-overlay hidden">
+        <div class="modal-dialog" style="max-width: 650px;">
+            <button type="button" class="modal-close-btn" onclick="closeRankPreviewModal()">&times;</button>
+            <div class="modal__title mb-1"><i class="fas fa-trophy text-amber"></i> My Evaluation Summary &amp; Rank Preview</div>
+            <div class="text-muted fs-12 mb-3">Preview of candidates ranked by your scores. Check for unintended ties before submission.</div>
+            
+            <div id="judgeRankTieAlert" class="infobar infobar-amber mb-3 hidden">
+                <i class="fas fa-exclamation-triangle infobar__icon"></i>
+                <div class="infobar__body">
+                    <div class="infobar__title">Tie Detected</div>
+                    <span id="judgeRankTieMessage">Two or more candidates share the same score. Review criteria if distinction is required.</span>
+                </div>
+            </div>
+
+            <div class="table-responsive mb-4" style="max-height: 400px; overflow-y: auto;">
+                <table class="table">
+                    <thead id="judgeRankPreviewTableHeader">
+                        <tr>
+                            <th style="width:70px;">Rank</th>
+                            <th style="width:80px;" id="judgeRankPreviewLotHeader">Lot Code</th>
+                            <th class="candidate-secret-col">Candidate</th>
+                            <th>Score Breakdown</th>
+                            <th style="width:90px; text-align:right;">My Mark</th>
+                        </tr>
+                    </thead>
+                    <tbody id="judgeRankPreviewTableBody"></tbody>
+                </table>
+            </div>
+
+            <div class="flex justify-between items-c flex-wrap gap-2">
+                <span class="text-muted fs-12" id="judgeRankSummaryStats"></span>
+                <button type="button" class="btn btn-primary" onclick="closeRankPreviewModal()">Close Preview</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Judge Evaluation Finalize Confirmation Modal -->
+    <div id="judgeFinalizeModal" class="modal-overlay hidden eval-finalize-modal-overlay" onclick="if(event.target===this) resolveFinalizeModal(false)">
+        <div class="eval-finalize-card" onclick="event.stopPropagation()" role="dialog" aria-modal="true">
+            <div class="eval-finalize-badge-wrap">
+                <div id="finalizeModalIconWrap" class="eval-finalize-icon-circle is-warning">
+                    <i class="fas fa-exclamation-triangle"></i>
+                </div>
+            </div>
+
+            <h3 class="eval-finalize-title" id="finalizeModalTitle">Incomplete Evaluation</h3>
+            <div class="eval-finalize-sub-wrap">
+                <span class="eval-finalize-prog-badge">
+                    <i class="fas fa-award"></i>
+                    <span id="finalizeModalProgName">Programme</span>
+                </span>
+            </div>
+
+            <div class="eval-finalize-stats-card">
+                <div class="eval-finalize-stats-header">
+                    <span class="eval-finalize-stats-label" id="finalizeModalCountText">
+                        <strong>1</strong> of <strong>2</strong> candidates evaluated
+                    </span>
+                    <span class="eval-finalize-stats-pct" id="finalizeModalPct">50%</span>
+                </div>
+                <div class="eval-finalize-progress-track">
+                    <div id="finalizeModalProgressBar" class="eval-finalize-progress-bar is-warning" style="width: 50%;"></div>
+                </div>
+            </div>
+
+            <div id="finalizeModalNoticeWrap" class="eval-finalize-notice is-warning">
+                <div class="eval-finalize-notice-header">
+                    <i class="fas fa-info-circle"></i>
+                    <span>Notice for Unscored Candidates</span>
+                </div>
+                <div class="eval-finalize-notice-text" id="finalizeModalNoticeText">
+                    Unscored candidates will be recorded as <strong>"Participated" (Unranked)</strong> without championship points.
+                </div>
+            </div>
+
+            <p class="eval-finalize-prompt" id="finalizeModalPrompt">
+                Do you wish to submit and officially finalize your evaluation now?
+            </p>
+
+            <div class="eval-finalize-actions">
+                <button type="button" class="eval-finalize-btn-cancel" onclick="resolveFinalizeModal(false)">
+                    <i class="fas fa-arrow-left"></i> Review Scoring
+                </button>
+                <button type="button" class="eval-finalize-btn-confirm is-warning" id="btnFinalizeSubmitConfirm" onclick="resolveFinalizeModal(true)">
+                    <i class="fas fa-check-double"></i> Submit & Finalize Anyway
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Thank You Appreciation Overlay & Card -->
+    <div id="judgeThankYouModal" class="modal-overlay hidden thankyou-modal-overlay" onclick="closeThankYouModalAndReturn()">
+        <div class="thankyou-card" onclick="event.stopPropagation()">
+            <div class="thankyou-badge-icon">
+                <div class="thankyou-icon-circle">
+                    <i class="fas fa-check"></i>
+                </div>
+            </div>
+            <h2 class="thankyou-title">Thank You, <span id="thankYouJudgeName">Judge</span>!</h2>
+            <p class="thankyou-subtitle">
+                Your evaluation markings for <strong id="thankYouProgramName">Programme</strong> have been submitted and securely recorded.
+            </p>
+            <div class="thankyou-auto-footer">
+                <div class="thankyou-status-indicator">
+                    <span class="thankyou-pulse-dot"></span>
+                    <span>Returning to Dashboard...</span>
+                </div>
+                <div class="thankyou-progress-track">
+                    <div class="thankyou-progress-bar" id="thankYouProgressBar"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Front-of-App Pop-up Card Notification Overlay -->
+    <div id="judgeFrontNotifBackdrop" class="front-notif-backdrop hidden" onclick="if(event.target===this)dismissJudgeFrontNotification()">
+        <div class="front-notif-card" role="dialog" aria-modal="true">
+            <div class="front-notif-header front-notif-header--normal" id="judgeFrontNotifHeader">
+                <div class="front-notif-header-title">
+                    <i class="fas fa-bullhorn" id="judgeFrontNotifIcon"></i>
+                    <span id="judgeFrontNotifPrioLabel">Festival Broadcast</span>
+                </div>
+                <button type="button" class="front-notif-close-btn" onclick="dismissJudgeFrontNotification()" title="Close">&times;</button>
+            </div>
+            <div class="front-notif-body">
+                <!-- Live Countdown Timer Banner (When broadcast has a timer attached) -->
+                <div class="front-notif-timer-banner hidden" id="judgeFrontTimerBanner">
+                    <div class="front-timer-header">
+                        <span class="front-timer-title"><i class="fas fa-hourglass-half fa-spin-pulse mr-1 text-amber"></i> COUNTDOWN TIMER</span>
+                        <span class="front-timer-digits" id="judgeFrontTimerDigits">10:00</span>
+                    </div>
+                    <div class="front-timer-progress-track">
+                        <div class="front-timer-progress-fill" id="judgeFrontTimerFill" style="width: 100%;"></div>
+                    </div>
+                    <div class="front-timer-status" id="judgeFrontTimerStatus">
+                        <span><i class="far fa-clock mr-1"></i> Time Remaining</span>
+                        <span class="font-mono fs-10 text-muted" id="judgeFrontTimerSubtext">Active session call</span>
+                    </div>
+                </div>
+
+                <h3 class="front-notif-title" id="judgeFrontNotifTitle">Notification Title</h3>
+                <div class="front-notif-message" id="judgeFrontNotifMessage">Message body text...</div>
+                <div class="front-notif-meta-strip">
+                    <span>From: <strong id="judgeFrontNotifSender">Central Admin</strong></span>
+                    <span id="judgeFrontNotifTime">Just now</span>
+                </div>
+
+                <!-- Chat Quick Reply Box -->
+                <div class="front-notif-reply-box" id="judgeFrontReplyBox">
+                    <input type="text" id="judgeFrontReplyInput" class="front-notif-reply-input" placeholder="Type reply to Admin..." onkeydown="if(event.key==='Enter')sendJudgeFrontReply()">
+                    <button type="button" class="front-notif-reply-btn" id="judgeFrontReplyBtn" onclick="sendJudgeFrontReply()">
+                        <i class="fas fa-paper-plane"></i> Reply
+                    </button>
+                </div>
+
+                <!-- Actions Strip -->
+                <div class="front-notif-actions" style="margin-top: 14px;" id="judgeFrontActions">
+                    <button type="button" class="front-notif-ack-btn" id="judgeFrontPrimaryBtn" onclick="dismissJudgeFrontNotification()">
+                        <i class="fas fa-check-circle"></i> Acknowledge &amp; Archive
+                    </button>
+                    <button type="button" class="btn btn-outline btn-sm" id="judgeFrontOpenChatBtn" onclick="openJudgeChatSpaceFromNotif()" style="display: none;">
+                        <i class="fas fa-comments"></i> Open Chat Space
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Dedicated Live Chat Space Drawer (1-on-1 with Central Admin) -->
+    <div id="judgeChatDrawer" class="hidden">
+        <div class="chat-drawer-overlay" onclick="closeJudgeChatSpace()"></div>
+        <div class="chat-drawer">
+            <div class="chat-drawer-header">
+                <div class="chat-drawer-header-info">
+                    <div class="chat-drawer-avatar">
+                        <i class="fas fa-user-shield"></i>
+                    </div>
+                    <div>
+                        <div class="chat-drawer-title">Central Administration</div>
+                        <div class="chat-drawer-status">
+                            <span class="chat-drawer-status-dot"></span> Official Control Desk
+                        </div>
+                    </div>
+                </div>
+                <button type="button" class="btn btn-sm btn-ghost" onclick="closeJudgeChatSpace()" title="Close chat"><i class="fas fa-times"></i></button>
+            </div>
+            <div class="chat-drawer-body" id="judgeChatThreadBody">
+                <!-- Dynamically populated by renderJudgeChatSpace() -->
+            </div>
+            <div class="chat-drawer-footer">
+                <div class="chat-drawer-input-row">
+                    <textarea id="judgeChatInput" class="chat-drawer-input" rows="1" placeholder="Type message to Central Admin..." onkeydown="handleJudgeChatInputKeyDown(event)"></textarea>
+                    <button type="button" class="chat-drawer-send-btn" id="judgeChatSendBtn" onclick="sendJudgeChatMessage()" title="Send Message">
+                        <i class="fas fa-paper-plane"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Slide-out Broadcast Announcements Archive Drawer -->
+    <div id="judgeNotifArchiveDrawer" class="hidden">
+        <div class="notif-drawer-overlay" onclick="closeJudgeCommsDrawer()"></div>
+        <div class="notif-drawer">
+            <div class="notif-drawer-header">
+                <div class="notif-drawer-title">
+                    <i class="fas fa-bullhorn text-blue"></i>
+                    <span>Broadcast Archive</span>
+                </div>
+                <button type="button" class="btn btn-sm btn-ghost" onclick="closeJudgeCommsDrawer()"><i class="fas fa-times"></i></button>
+            </div>
+            <div class="notif-drawer-list" id="judgeNotifDrawerList">
+                <!-- Dynamically rendered -->
+            </div>
+        </div>
+    </div>
+
+    <!-- ===================================================================== -->
+    <!-- VIP JUDGE AMBIENT SCREENSAVER & APPRECIATION WELCOME OVERLAY          -->
+    <!-- ===================================================================== -->
+    <div id="judgeScreensaverOverlay" class="judge-screensaver-overlay hidden" onclick="dismissJudgeScreensaver()" ontouchstart="dismissJudgeScreensaver()">
+        <div class="judge-screensaver-backdrop"></div>
+        <div class="judge-screensaver-card" onclick="event.stopPropagation()">
+            <!-- VIP Crown Emblem -->
+            <div class="screensaver-crown-wrap">
+                <img src="arts-alive-logo-white.png" alt="Arts Alive 2026" class="judge-screensaver-logo-img" style="height: 42px; width: auto; margin-bottom: 8px; filter: drop-shadow(0 2px 8px rgba(0,0,0,0.5));">
+            </div>
+
+            <!-- Header Badge -->
+            <div class="screensaver-badge font-mono">Arts Alive 2026 • OFFICIAL ADJUDICATION SUITE</div>
+
+            <!-- Personalized Greeting -->
+            <h1 class="screensaver-title">
+                Honored Adjudicator<br>
+                <span class="screensaver-name" id="screensaverJudgeName">Distinguished Judge</span>
+            </h1>
+
+            <!-- Warm Appreciation Note -->
+            <p class="screensaver-appreciation">
+                We profoundly appreciate your invaluable expertise, integrity, and dedication to excellence. Your discerning evaluation elevates every performance and inspires the pursuit of artistic and scholarly distinction.
+            </p>
+
+            <!-- Meta / Venue Pill -->
+            <div class="screensaver-meta-pill">
+                <span id="screensaverEventText"><i class="fas fa-microphone-lines text-amber mr-1"></i> Official Festival Stage</span>
+                <span class="screensaver-dot">·</span>
+                <span id="screensaverClockText">00:00</span>
+            </div>
+
+            <!-- Tap to Continue Prompt -->
+            <div class="screensaver-tap-hint" onclick="dismissJudgeScreensaver()">
+                <i class="fas fa-hand-pointer"></i> Tap anywhere to resume evaluation
+            </div>
+        </div>
+    </div>
+
+    <!-- 2-Step Wing Toggle Verification Modal (Login Card Only) -->
+    <div id="judgeWingVerifyModal" class="judge-login-overlay hidden" role="dialog" aria-modal="true" onclick="if(event.target===this)closeJudgeWingVerifyModal()">
+        <div class="judge-login-card wing-verify-modal-card" onclick="event.stopPropagation()">
+            <div class="silm-card-top-accent"></div>
+
+            <!-- STEP 1: Confirm Target Wing -->
+            <div id="judgeWingStep1">
+                <div class="wing-verify-step-badge">
+                    <i class="fas fa-shield-alt"></i> Step 1 of 2 &middot; Confirm Switch
+                </div>
+                <h3 style="margin:0 0 6px; font-size:17px; font-weight:800;">Switch Adjudication Wing?</h3>
+                <p style="margin:0; font-size:12.5px; color:var(--text-2, #94a3b8);">
+                    Changing the wing connects this console to a different festival database.
+                </p>
+                <div class="wing-verify-route">
+                    <span id="verifyFromWingLabel">Da'awa Section</span>
+                    <i class="fas fa-arrow-right" style="color:#f59e0b;"></i>
+                    <span id="verifyToWingLabel" style="color:#10b981;">Madrasa Section</span>
+                </div>
+                <div class="wing-verify-actions">
+                    <button type="button" class="btn btn-secondary btn-sm" onclick="closeJudgeWingVerifyModal()">Cancel</button>
+                    <button type="button" class="btn btn-primary btn-sm" id="btnWingVerifyContinue" onclick="proceedJudgeWingVerifyStep2()">
+                        Continue <i class="fas fa-arrow-right ml-1"></i>
+                    </button>
+                </div>
+            </div>
+
+            <!-- STEP 2: Passcode Verification (1234) -->
+            <form id="judgeWingStep2" class="hidden" onsubmit="submitJudgeWingVerify(event)" autocomplete="off">
+                <div class="wing-verify-step-badge">
+                    <i class="fas fa-key"></i> Step 2 of 2 &middot; Security Check
+                </div>
+                <h3 style="margin:0 0 6px; font-size:17px; font-weight:800;">Enter Verification Code</h3>
+                <p style="margin:0 0 12px; font-size:12.5px; color:var(--text-2, #94a3b8);">
+                    Enter coordinator verification code to switch to <strong id="verifyStep2TargetWing">Madrasa Section</strong>.
+                </p>
+                <div class="silm-form-group" style="margin-bottom:0;">
+                    <label class="silm-label" for="judgeWingVerifyPin">Passcode</label>
+                    <input id="judgeWingVerifyPin" type="password" inputmode="numeric" maxlength="12" class="silm-input silm-input-code" placeholder="Enter passcode" autocomplete="off" required>
+                    <div id="judgeWingVerifyError" class="wing-verify-error hidden">
+                        <i class="fas fa-exclamation-circle mr-1"></i> Incorrect passcode. Try again.
+                    </div>
+                </div>
+                <div class="wing-verify-actions">
+                    <button type="button" class="btn btn-secondary btn-sm" onclick="backJudgeWingVerifyStep1()">
+                        <i class="fas fa-arrow-left mr-1"></i> Back
+                    </button>
+                    <button type="submit" class="btn btn-primary btn-sm" id="btnWingVerifyConfirm">
+                        Verify &amp; Switch <i class="fas fa-check ml-1"></i>
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Judge PWA Install Guide Modal (Fallback) -->
+    <div id="judgePwaGuideModal" class="judge-login-overlay hidden" role="dialog" aria-modal="true" onclick="if(event.target===this)this.classList.add('hidden')">
+        <div class="judge-login-card wing-verify-modal-card" onclick="event.stopPropagation()">
+            <div class="silm-card-top-accent"></div>
+            <div style="display:flex; align-items:center; justify-content:space-between; margin-bottom:12px;">
+                <div style="display:flex; align-items:center; gap:10px;">
+                    <img src="square.png" alt="Arts Alive Judge" style="width:40px; height:40px; border-radius:10px;">
+                    <div>
+                        <div style="font-weight:800; font-size:16px;">Install Arts Alive Judge</div>
+                        <div style="font-size:12px; color:var(--text-2, #94a3b8);">Standalone App for Da'awa &amp; Madrasa</div>
+                    </div>
+                </div>
+                <button type="button" onclick="document.getElementById('judgePwaGuideModal').classList.add('hidden')" style="background:none; border:none; font-size:20px; cursor:pointer; color:inherit;">&times;</button>
+            </div>
+            <div style="background:rgba(124, 58, 237, 0.1); border:1px solid rgba(124, 58, 237, 0.25); border-radius:12px; padding:14px; font-size:13px; line-height:1.65; margin-bottom:16px;">
+                <strong>In Chrome / Edge (PC or Android):</strong><br>
+                1. Click the <strong>Install App</strong> icon on the right side of the browser address bar.<br>
+                2. Or open browser <strong>Menu (&vellip; / &hellip;) &rarr; Install app / Add to Home Screen</strong>.<br>
+                3. After installing, switch wings anytime by logging out and toggling on the login card.
+            </div>
+            <button type="button" class="silm-submit-btn" onclick="document.getElementById('judgePwaGuideModal').classList.add('hidden')">Got it</button>
+        </div>
+    </div>
+
+    <!-- Toast Notifications -->
+    <div id="toastContainer" class="toast-container no-print"></div>
+
+    <script src="js/rules-engine.js"></script>
+    <script src="js/custom-select.js"></script>
+    <script src="js/judge.js"></script>
+</body>
+</html>
